@@ -61,8 +61,7 @@ This cluster runs on your clicks. Every third request in a week adds a pod, up t
 
 <p>
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/cluster-mobile-dark.svg">
-  <source media="(max-width: 767px)" srcset="assets/cluster-mobile-light.svg">
+  <source media="(max-width: 767px)" srcset="assets/cluster-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/cluster-dark.svg">
   <img src="assets/cluster-light.svg" alt="A small cluster that scales with the requests visitors send from this page" width="100%">
 </picture>
@@ -76,8 +75,7 @@ The button opens a GitHub issue that is already filled in. Submit it, and a work
 
 <p>
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg">
-  <source media="(max-width: 767px)" srcset="assets/stack-mobile-light.svg">
+  <source media="(max-width: 767px)" srcset="assets/stack-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <img src="assets/stack-light.svg" alt="Cloud: AWS, Kubernetes, Docker, Terraform, Jenkins, GitHub Actions. Backend: Python, FastAPI, Node.js, Express, PostgreSQL, Supabase, Redis, Prisma. Interface: Figma, React, Next.js, TypeScript, Tailwind CSS, GSAP, Three.js. Testing: Playwright, Vitest, pytest, Lighthouse. Hardware: RISC-V, Verilog, C++, MATLAB." width="100%">
 </picture>
@@ -87,8 +85,7 @@ The button opens a GitHub issue that is already filled in. Submit it, and a work
 
 <p>
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/activity-mobile-dark.svg">
-  <source media="(max-width: 767px)" srcset="assets/activity-mobile-light.svg">
+  <source media="(max-width: 767px)" srcset="assets/activity-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
   <img src="assets/activity-light.svg" alt="My GitHub contributions over the last year" width="100%">
 </picture>

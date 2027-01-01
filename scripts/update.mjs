@@ -68,10 +68,12 @@ if (process.argv[2] === 'reply') {
   cluster.taps = live(cluster.taps, Date.now());
   writeFileSync(file('data/cluster.json'), JSON.stringify(cluster, null, 1) + '\n');
   writeFileSync(file('data/activity.json'), JSON.stringify(activity) + '\n');
-  for (const theme of ['dark', 'light']) for (const mobile of [false, true]) {
-    const name = `${mobile ? '-mobile' : ''}-${theme}.svg`;
-    writeFileSync(file(`assets/cluster${name}`), renderCluster(cluster, Date.now(), theme, mobile));
-    writeFileSync(file(`assets/activity${name}`), renderActivity(activity, theme, mobile));
+  const now = Date.now();
+  writeFileSync(file('assets/cluster-mobile.svg'), renderCluster(cluster, now, 'dark', true));
+  writeFileSync(file('assets/activity-mobile.svg'), renderActivity(activity, 'dark', true));
+  for (const theme of ['dark', 'light']) {
+    writeFileSync(file(`assets/cluster-${theme}.svg`), renderCluster(cluster, now, theme, false));
+    writeFileSync(file(`assets/activity-${theme}.svg`), renderActivity(activity, theme, false));
   }
   console.log(`${cluster.taps.length} requests this week, ${podsFor(cluster.taps.length)} pods`);
 }

@@ -18,20 +18,22 @@ function stack(theme, mobile) {
   const W = mobile ? 390 : 846;
   const s = mobile ? 15.5 : 15;
   const h = 36;
-  const x0 = mobile ? 0 : 128;
-  let y = 0;
+  const pad = mobile ? 18 : 0; // the phone version sits on its own panel, so it works on any background
+  const x0 = mobile ? pad : 128;
+  const right = W - pad;
+  let y = pad;
   let body = '';
   let i = 0;
   const all = STACK.reduce((n, [, items]) => n + items.length, 0);
   const css = `.g{animation:g ${all * 0.42}s linear infinite}@keyframes g{0%{fill:${c.signal};stroke:${c.signal}}5%{fill:${c.ink};stroke:${c.line}}100%{fill:${c.ink};stroke:${c.line}}}.i{stroke:none!important}.b{fill:none!important}`;
   STACK.forEach(([name, items], r) => {
-    if (r) { body += `<path d="M0 ${y + 0.5}H${W}" stroke="${c.line}"/>`; y += 18; }
-    body += text(name, 0, y + (mobile ? 16 : 23.5), mobile ? 16 : 15.5, { font: 'bold', fill: c.ink });
+    if (r) { body += `<path d="M${pad} ${y + 0.5}H${right}" stroke="${c.line}"/>`; y += 18; }
+    body += text(name, pad, y + (mobile ? 16 : 23.5), mobile ? 16 : 15.5, { font: 'bold', fill: c.ink });
     if (mobile) y += 30;
     let x = x0;
     for (const [icon, label] of items) {
       const w = Math.ceil(width(label, s) + (icon && ICONS[icon] ? 46 : 26));
-      if (x + w > W) { x = x0; y += h + 8; }
+      if (x + w > right) { x = x0; y += h + 8; }
       const d = `style="animation-delay:${(i * 0.42).toFixed(2)}s"`;
       body += `<rect class="g b" ${d} x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" fill="none" stroke="${c.line}"/>`;
       let tx = x + 13;
@@ -42,7 +44,9 @@ function stack(theme, mobile) {
     }
     y += h + 18;
   });
-  return svg(W, y - 16, 'Tools: ' + STACK.map(([n, it]) => `${n}: ${it.map((t) => t[1]).join(', ')}`).join('. '), css, body);
+  const H = mobile ? y : y - 16;
+  if (mobile) body = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" fill="${c.well}" stroke="${c.line}"/>` + body;
+  return svg(W, H, 'Tools: ' + STACK.map(([n, it]) => `${n}: ${it.map((t) => t[1]).join(', ')}`).join('. '), css, body);
 }
 
 function button(label, solid, theme) {
@@ -54,8 +58,8 @@ function button(label, solid, theme) {
 
 const out = (p) => new URL('../assets/' + p, import.meta.url);
 mkdirSync(out('links/'), { recursive: true });
+writeFileSync(out('stack-mobile.svg'), stack('dark', true));
 for (const theme of ['dark', 'light']) {
   writeFileSync(out(`stack-${theme}.svg`), stack(theme, false));
-  writeFileSync(out(`stack-mobile-${theme}.svg`), stack(theme, true));
   for (const [id, label, solid] of LINKS) writeFileSync(out(`links/${id}-${theme}.svg`), button(label, solid, theme));
 }
